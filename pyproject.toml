@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hcpa-plasma-reasoning"
+version = "0.1.0"
+description = "Physics-grounded post-training of thinking VLMs for zero-shot cross-tokamak plasma equilibrium reasoning"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [
+    {name = "Jung Dae Suh"},
+]
+dependencies = [
+    "torch",
+    "transformers",
+    "peft",
+    "scipy",
+    "numpy",
+    "pillow",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.setuptools.packages.find]
+include = ["hcpa*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
